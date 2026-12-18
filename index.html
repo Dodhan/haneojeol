@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.gstatic.com https://apis.google.com; frame-src https://haneojeol.firebaseapp.com https://accounts.google.com; connect-src https://*.googleapis.com https://haneojeol.firebaseapp.com https://www.gstatic.com; img-src data: https://*.googleusercontent.com"><title>한어절 · 조이의 퇴고실 4.0</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta http-equiv=Content-Security-Policy content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.gstatic.com https://apis.google.com; frame-src https://haneojeol.firebaseapp.com https://accounts.google.com; connect-src https://*.googleapis.com https://haneojeol.firebaseapp.com https://www.gstatic.com; img-src data: https://*.googleusercontent.com"><title>한어절 · 조이의 퇴고실 4.1</title>
 <style>
 *{box-sizing:border-box}body{--bg:#f8f7fb;--card:white;--ink:#28243e;--mut:#69657e;--line:#e7e4ee;--tint:#f0ecff;--a:#6747cf;--btn:#6948d5;margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;letter-spacing:-.03em}
 body.dark{color-scheme:dark;--bg:#16151f;--card:#22212e;--ink:#f7f4ff;--mut:#bbb5cd;--line:#393649;--tint:#302947;--a:#bca7ff}
@@ -59,9 +59,15 @@ dialog::backdrop{background:#17112670}dialog .row{gap:5px}dialog p{font-size:13p
 .quiet #barCloud{display:none}
 #syncNow{background:var(--tint);color:var(--a)}
 @media(max-width:550px){#barCloud{gap:5px}#sync{font-size:12px}#current{max-width:43%}#shelf{padding:14px}#barCloud button{padding:0 9px}}
+#pasteBox{max-width:440px}
+#pasteBox input{width:100%;padding:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:16px;border-radius:10px;margin:4px 0 12px}
+#pasteBox label{display:block}#pasteBox p{overflow-wrap:anywhere;line-height:1.6}
+#pasteNew{width:100%;background:var(--btn);color:white;margin-bottom:16px}
+#pasteReplace{border:1px solid var(--line);width:100%}
+#pasteBox #pasteStatus{color:var(--a);margin-bottom:0}
 </style>
 <main>
-<header><h1><svg style="width:38px;height:38px;color:white" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#6948d5" stroke="none"/><path d="M7 13Q14 12 20 17Q26 12 33 13V29Q26 28 20 32Q14 28 7 29ZM20 17V32"/><path fill="white" d="M20 5Q20 10 25 10Q20 10 20 15Q20 10 15 10Q20 10 20 5" stroke="none"/></svg>한어절 <small>조이의 퇴고실 4.0</small></h1><button id=theme></button></header>
+<header><h1><svg style="width:38px;height:38px;color:white" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#6948d5" stroke="none"/><path d="M7 13Q14 12 20 17Q26 12 33 13V29Q26 28 20 32Q14 28 7 29ZM20 17V32"/><path fill="white" d="M20 5Q20 10 25 10Q20 10 20 15Q20 10 15 10Q20 10 20 5" stroke="none"/></svg>한어절 <small>조이의 퇴고실 4.1</small></h1><button id=theme></button></header>
 <div id=barCloud><button id=showShelf>내 서재</button><span id=current>이 기기</span><small id=sync>기기에서만 사용 중</small><button id=syncNow hidden>지금 저장</button></div>
 <section id=reader>
 <div class=stage><div class=row><span id=status></span><span class=mini><button id=voice aria-pressed=false title="폰에 있는 한국어 음성으로 문장을 읽어 줘요">소리</button><button id=edit>여기 수정</button></span></div>
@@ -76,7 +82,7 @@ dialog::backdrop{background:#17112670}dialog .row{gap:5px}dialog p{font-size:13p
 <div class=group>한 번에 볼 어절<div class=seg id=group></div></div>
 </div></section>
 <section><div class=row><h2>원고 <small id=chars></small></h2><label><input type=checkbox id=rest checked>문장부호에서 쉬기</label></div>
-<p id=cloudTip hidden>이 회차의 수정 사항은 서재에 자동 저장돼요. 다른 원고를 붙여넣으려면 내 서재에서 기기 원고로 돌아가 주세요.</p><textarea id=txt lang=ko autocomplete=off autocorrect=off spellcheck=false placeholder="여기에 원고를 붙여넣어 줘."></textarea>
+<p id=cloudTip hidden>이 회차의 수정 사항은 서재에 자동 저장돼요. 전체 선택 후 붙여넣으면 새 회차 저장과 현재 회차 교체 중 선택할 수 있어요.</p><textarea id=txt lang=ko autocomplete=off autocorrect=off spellcheck=false placeholder="여기에 원고를 붙여넣어 줘."></textarea>
 <div class="row actions"><small id=hint>커서를 놓은 곳부터 읽을 수 있어요.</small><div class=tools><button id=copy>전체 복사</button><button id=save>TXT 저장</button><button id=apply>여기부터 읽기</button></div></div></section>
 <section id=storage>
 <div class=row><h2>이어 읽기</h2><label id=localHelp><input type=checkbox id=auto checked>이 브라우저에 자동 저장</label></div>
@@ -85,7 +91,14 @@ dialog::backdrop{background:#17112670}dialog .row{gap:5px}dialog p{font-size:13p
 <input hidden type=file id=file accept=".json,application/json">
 <small id=localDesc>최근 원고 한 편과 책갈피, 읽던 위치를 저장해요. 새 원고로 바꾸기 전에는 백업해 주세요. 백업 파일에는 원고 전체가 들어 있어요.</small></section>
 <footer>같은 Google 계정으로 내 서재에서 회차를 열면 이어 읽을 수 있어요.<div class=keys>Space 재생·정지　 ← → 어절 이동　 Shift + ← → 문장 이동　 E 수정　 F 집중　 B 책갈피</div></footer>
-</main>
+</main><dialog id=pasteBox aria-labelledby=pasteHeading>
+<div class=row><h2 id=pasteHeading>원고 붙여넣기</h2><button id=pasteCancel>취소 ✕</button></div>
+<p id=pasteDesc></p>
+<label>작품명<input id=pasteBook maxlength=150></label>
+<label>새 회차명<input id=pasteTitle maxlength=150 placeholder="예) 2부 11화"></label>
+<button id=pasteNew>새 회차로 저장</button>
+<button id=pasteReplace>현재 회차 교체…</button>
+<p id=pasteStatus role=status></p></dialog>
 <dialog id=shelf aria-labelledby=shelfHeading>
 <div class=row><h2 id=shelfHeading>내 서재</h2><button id=hideShelf>닫기 ✕</button></div>
 <p id=identity></p><small id=sync2 role=status>기기에서만 사용 중</small>
@@ -310,7 +323,7 @@ if(tts){const pick=()=>{ko=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lan
 }else $('voice').remove()
 txt.onfocus=()=>{stop();if(demo&&!edited)txt.select()}
 txt.onclick=()=>{if(demo&&!edited)txt.select()}
-txt.onpaste=e=>{if(remote&&txt.selectionStart===0&&txt.selectionEnd===txt.value.length&&txt.value){e.preventDefault();say('다른 원고는 기기 원고로 돌아가서 붙여넣어 줘');return}if(demo&&!edited)txt.select();if(txt.selectionStart===0&&txt.selectionEnd===txt.value.length)edited=false}
+txt.onpaste=e=>{if(remote&&txt.selectionStart===0&&txt.selectionEnd===txt.value.length&&txt.value){e.preventDefault();choosePaste(e.clipboardData?.getData('text/plain')||'');return}if(demo&&!edited)txt.select();if(txt.selectionStart===0&&txt.selectionEnd===txt.value.length)edited=false}
 txt.onbeforeinput=e=>{replaceAllText=txt.selectionStart===0&&txt.selectionEnd===txt.value.length&&txt.value.length>0&&(!edited||e.inputType==='insertFromPaste')}
 txt.oninput=e=>{let fresh=demo||!a.length||e.inputType==='insertFromPaste'&&!edited;demo=false;if(fresh)edited=false;dirty=true;ready=false;stop();ready=true;parse(fresh?0:Math.max(0,txt.selectionStart-1))}
 function edit(){if(quiet)focusMode(false);if(!a.length)return;stop();edited=true;let l=a[i].begin,r=a[j-1].end
@@ -326,7 +339,7 @@ $('copy').onclick=async()=>{stop();try{await navigator.clipboard.writeText(txt.v
 $('save').onclick=()=>{stop();let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([txt.value],{type:'text/plain;charset=utf-8'}));link.download='퇴고원고.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
 window.onbeforeunload=e=>{persist();if(writing||changed||(dirty&&txt.value)){e.preventDefault();e.returnValue=true}}
-document.onkeydown=e=>{if($('shelf').open||review.open||e.target===txt||e.altKey||e.ctrlKey||e.metaKey)return
+document.onkeydown=e=>{if(pasteBox.open||$('shelf').open||review.open||e.target===txt||e.altKey||e.ctrlKey||e.metaKey)return
  if(e.code==='KeyB'||e.code==='KeyF'||(quiet&&e.key==='Escape')){e.preventDefault();if(!e.repeat){if(e.code==='KeyB')togglePin();else focusMode(!quiet)}return}
  if(e.code==='Space'&&e.target.type!=='checkbox'){e.preventDefault();toggle()}
  if(e.key==='e'||e.key==='E'||e.key==='ㄷ'){e.preventDefault();edit()}
@@ -364,14 +377,14 @@ function listBooks(){
 }
 const curTag=()=>revision+'-'+i
 function fillRemote(id,d){
- clearTimeout(queued);remote=null;changed=conflict=false
+ clearTimeout(queued);queued=null;remote=null;changed=conflict=false
  restore({...d,format:'haneojeol-1',demo:false})
  remote={id,book:d.book,title:d.title,version:d.version};stamp=curTag();dirty=false
  $('book').value=d.book;$('chapter').value='';uiCloud();cloudNotice('동기화 완료 · 책갈피 '+pins.size+'개')
 }
 function returnLocal(){
  if(!remote)return
- clearTimeout(queued);remote=null;changed=conflict=false;restore(guest.data);dirty=guest.dirty;guest=null;lastSaved=dirty?'':curTag();uiCloud()
+ clearTimeout(queued);queued=null;remote=null;changed=conflict=false;restore(guest.data);dirty=guest.dirty;guest=null;lastSaved=dirty?'':curTag();uiCloud()
  notice('기기 원고로 돌아왔어요.');statusCloud(account?'내 서재 연결됨':'기기에서만 사용 중')
 }
 function cloudChanged(){
@@ -421,6 +434,7 @@ function incoming(v){
  fillRemote(remote.id,v);cloudNotice('다른 기기의 저장 내용을 불러왔어요.')
 }
 function watch(u){
+ if(pasteBox.open)pasteBox.close()
  session++;unlisten?.();unlisten=null;docs.clear();listBooks()
  if(account?.uid!==u?.uid&&remote){returnLocal();say('계정 연결이 바뀌어 기기 원고로 돌아왔어')}
  account=u;writing=false;uiCloud()
@@ -486,6 +500,58 @@ $('returnGuest').onclick=async()=>{if(await leaveOK()){returnLocal();shelf.close
 $('syncNow').onclick=()=>flush()
 window.addEventListener('online',()=>flush())
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
+const pasteBox=$('pasteBox'),pasteStatus=$('pasteStatus')
+let requestPaste=null,busyPaste=false
+function choosePaste(value){
+ const text=value.replace(/\r\n?/g,'\n')
+ if(!text.trim())return say('붙여넣을 텍스트를 확인해 주세요.')
+ if(text.length>200000)return say('한 회차는 20만 자까지 가능해요.')
+ stop()
+ requestPaste={text,target:remote,seq:session}
+ $('pasteBook').value=remote.book;$('pasteTitle').value=''
+ $('pasteDesc').textContent=text.length.toLocaleString()+'자 · 새 회차로 저장하면 기존 「'+remote.book+' · '+remote.title+'」와 책갈피는 그대로 남아요.'
+ pasteStatus.textContent=''
+ pasteBox.showModal()
+}
+function pasteLock(b){
+ busyPaste=b
+ for(const key of ['pasteBook','pasteTitle','pasteNew','pasteReplace','pasteCancel'])$(key).disabled=b
+}
+async function commitPaste(replace){
+ const p=requestPaste
+ if(!p||busyPaste)return
+ if(!account||session!==p.seq||p.target!==remote){pasteStatus.textContent='열린 회차가 바뀌었어요. 취소 후 다시 붙여넣어 주세요.';return}
+ const book=replace?remote.book:$('pasteBook').value.trim(),title=replace?remote.title:$('pasteTitle').value.trim()
+ if(!book||!title){pasteStatus.textContent='작품명과 새 회차명을 입력해 주세요.';return}
+ if(!replace&&[...docs.values()].some(v=>v.book===book&&v.title===title)){pasteStatus.textContent='이미 있는 회차예요. 다른 회차명을 입력해 주세요.';return}
+ if(writing){pasteStatus.textContent='이전 저장을 마친 뒤 다시 눌러 주세요.';return}
+ if(changed||conflict){pasteStatus.textContent='기존 수정이 저장되지 않았어요. 취소 후 먼저 저장하거나 백업해 주세요.';return}
+ if(replace&&!confirm('「'+book+' · '+title+'」의 기존 원고를 교체하고 책갈피와 읽던 위치를 초기화할까요? 이전 내용은 되돌릴 수 없어요.'))return
+ const expected=remote.version
+ writing=true;pasteLock(true);pasteStatus.textContent='서재에 저장 중…'
+ try{
+ const data={book,title,text:p.text,marks:[],position:0,updated:storeApi.serverTimestamp(),version:replace?expected+1:1}
+ const ref=replace?storeApi.doc(collectionRef(),remote.id):storeApi.doc(collectionRef())
+ await storeApi.runTransaction(db,async tx=>{
+ if(replace){
+ const prev=await tx.get(ref)
+ if(!prev.exists()||prev.data().version!==expected)throw Error('collision')
+ }
+ tx.set(ref,data)
+ })
+ if(session!==p.seq||remote!==p.target)return
+ fillRemote(ref.id,data);pasteBox.close();txt.blur();window.scrollTo(0,0);say(replace?'현재 회차를 교체했어':'새 회차를 서재에 저장했어')
+ }catch(e){pasteStatus.textContent=e.message==='collision'?'다른 기기에서 변경됐어요. 교체하지 않았어요.':'저장 실패 · 연결을 확인하고 다시 눌러 주세요.'}
+ finally{
+ pasteLock(false)
+ if(session===p.seq){writing=false;const v=remote&&docs.get(remote.id);if(v)incoming(v)}
+ }
+}
+$('pasteNew').onclick=()=>commitPaste(false)
+$('pasteReplace').onclick=()=>commitPaste(true)
+$('pasteCancel').onclick=()=>pasteBox.close()
+pasteBox.oncancel=e=>{if(busyPaste)e.preventDefault()}
+pasteBox.onclose=()=>{requestPaste=null;$('pasteTitle').value='';$('pasteBook').value='';$('pasteDesc').textContent=''}
 uiCloud()
 
 startup()
